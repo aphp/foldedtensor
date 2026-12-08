@@ -139,7 +139,7 @@ try:
 except AttributeError:  # pragma: no cover
     DisableTorchFunctionSubclass = torch._C.DisableTorchFunction
 
-__version__ = "0.5.0.dev1"
+__version__ = "0.5.0.dev2"
 
 
 class FoldedTensorLayout(UserList):
