@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Fix `refold` on a tensor that has an empty dim after its folded dims, e.g. `(5, 0)` scores for 5 words and 0 labels. It now returns the padded `(6, 2, 0)` tensor, while it used to raise `cannot reshape tensor of 0 elements into shape [-1, 0]`
+
 ## v0.5.0.dev1 (2026-09-09)
 
 - Add range expansion that returns storage indices without padding

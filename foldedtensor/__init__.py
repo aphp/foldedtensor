@@ -263,8 +263,10 @@ class Refold(Function):
         refolded_data = torch.zeros(
             (*shape_prefix, *shape_suffix), dtype=data.dtype, device=device
         )
-        refolded_data.view(-1, *shape_suffix)[indexer] = data.view(
-            -1, *shape_suffix
+        # We flatten the folded dims by their count instead of a `-1` size, which
+        # torch cannot infer when a trailing dim is empty (e.g. scores for 0 labels)
+        refolded_data.flatten(0, len(dims) - 1)[indexer] = data.flatten(
+            0, len(self.data_dims) - 1
         ).index_select(0, self.indexer)
         lengths = FoldedTensorLayout(
             self.lengths, data_dims=dims, full_names=self.full_names
@@ -288,9 +290,11 @@ class Refold(Function):
         grad_input = torch.zeros(
             (*shape_prefix, *shape_suffix), dtype=grad_output.dtype, device=device
         )
-        grad_input.view(-1, *shape_suffix)[ctx.input_indexer] = grad_output.reshape(
-            -1, *shape_suffix
-        ).index_select(0, ctx.output_indexer)
+        grad_input.flatten(0, len(ctx.old_data_dims) - 1)[
+            ctx.input_indexer
+        ] = grad_output.flatten(0, len(ctx.new_data_dims) - 1).index_select(
+            0, ctx.output_indexer
+        )
         return grad_input, None
 
 
