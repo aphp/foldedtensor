@@ -220,6 +220,17 @@ def test_refold_lines(ft):
     ).all()
 
 
+def test_refold_empty_trailing_dim(ft):
+    # 5 words with 0 values each, e.g. the scores of a tagger that has no label yet
+    flat = ft.refold("words")
+    scores = torch.zeros(len(flat), 0, requires_grad=True)
+    padded = flat.with_data(scores).refold("lines", "words")
+    assert padded.shape == (6, 2, 0)
+    assert (padded.mask == ft.refold("lines", "words").mask).all()
+    padded.as_tensor().sum().backward()
+    assert scores.grad.shape == (5, 0)
+
+
 def test_embedding(ft):
     embedder = torch.nn.Embedding(10, 16)
     embedding = embedder(ft.refold("words"))
