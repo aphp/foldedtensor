@@ -127,14 +127,16 @@ pass_through_functions = {
     torch.Tensor.dtype.__get__,
     torch.Tensor.device.__get__,
 }
+# Older torch versions (e.g. 1.13) have neither `TensorBase` nor
+# `DisableTorchFunctionSubclass`
 if hasattr(torch._C, "TensorBase"):
     pass_through_functions.add(torch._C.TensorBase.size)
-else:
+else:  # pragma: no cover
     pass_through_functions.add(torch.Tensor.size)
 
 try:
     DisableTorchFunctionSubclass = torch._C.DisableTorchFunctionSubclass
-except AttributeError:
+except AttributeError:  # pragma: no cover
     DisableTorchFunctionSubclass = torch._C.DisableTorchFunction
 
 __version__ = "0.5.0.dev1"

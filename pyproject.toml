@@ -16,13 +16,12 @@ classifiers = [
     "Intended Audience :: Education",
     "Intended Audience :: Science/Research",
     "License :: OSI Approved :: BSD License",
-    "Programming Language :: Python :: 3.7",
-    "Programming Language :: Python :: 3.8",
     "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Programming Language :: C++",
     "Topic :: Scientific/Engineering",
     "Topic :: Scientific/Engineering :: Mathematics",
@@ -41,8 +40,8 @@ dependencies = [
 dev = [
     "black==22.6.0",
     "pre-commit>=2.18",
-    "pytest==7.1.1",
-    "pytest-cov==3.0.0",
+    "pytest>=8.4",
+    "pytest-cov>=6.0",
 ]
 
 [tool.setuptools.dynamic]
